@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}Cadastro de Usuário{% endblock %}
+{% block conteudo %}
+<h3 class="mb-4">Cadastrar Novo Usuário</h3>
+{% if erro %}
+  <div class="alert alert-danger">{{ erro }}</div>
+{% endif %}
+{% if sucesso %}
+  <div class="alert alert-success">{{ sucesso }}</div>
+{% endif %}
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Nome completo</label>
+        <input type="text" class="form-control" name="nome" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">E-mail</label>
+        <input type="email" class="form-control" name="email" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Senha</label>
+        <input type="password" class="form-control" name="senha" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Tipo de usuário</label>
+<select class="form-select" name="tipo" required>
+            <option value="admin">Admin</option>
+            <option value="funcionario">Funcionário</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-success">Cadastrar</button>
+</form>
+{% endblock %}

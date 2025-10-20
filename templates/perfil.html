@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Perfil do Funcionário{% endblock %}
+{% block conteudo %}
+<h2 class="mb-4">Perfil de {{ dados.nome }}</h2>
+
+{% if erro %}
+  <div class="alert alert-danger">{{ erro }}</div>
+{% else %}
+  <ul class="list-group">
+    <li class="list-group-item"><strong>Cargo:</strong> {{ dados.cargo }}</li>
+    <li class="list-group-item"><strong>Salário:</strong> R$ {{ dados.salario }}</li>
+    <li class="list-group-item"><strong>Data de admissão:</strong> {{ dados.data_admissao }}</li>
+  </ul>
+{% endif %}
+
+<a href="/funcionario" class="btn btn-primary mt-4">Voltar</a>
+{% endblock %}

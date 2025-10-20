@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block titulo %}Dashboard RH{% endblock %}
+{% block conteudo %}
+<h2 class="mb-4">Dashboard RH</h2>
+<p>Visualização dos dados de salários por cargo:</p>
+
+<!-- Filtro por cargo -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <label for="filtro-cargo" class="form-label">Filtrar por cargo</label>
+        <select class="form-select" id="filtro-cargo">
+            <option value="">Todos</option>
+            <option value="Analista">Analista</option>
+            <option value="Gerente">Gerente</option>
+            <option value="Estagiário">Estagiário</option>
+            <!-- Adicione mais cargos conforme necessário -->
+        </select>
+    </div>
+</div>
+
+<!-- Tabela de dados -->
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead class="table-light">
+            <tr>
+                <th>Cargo</th>
+                <th>Média Salarial</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in dados %}
+            <tr>
+                <td>{{ item.cargo }}</td>
+                <td>R$ {{ item.media_salarial }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Gráfico -->
+<div class="mt-5">
+    <canvas id="grafico" height="300"></canvas>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const grafico = document.getElementById('grafico');
+    let chart;
+
+    function atualizarDashboard(cargo = "") {
+        fetch(`/dados-por-cargo?cargo=${cargo}`)
+            .then(res => res.json())
+            .then(dados => {
+                const cargos = dados.map(item => item.cargo);
+                const salarios = dados.map(item => item.media_salarial);
+
+                if (chart) chart.destroy();
+                chart = new Chart(grafico, {
+                    type: 'bar',
+                    data: {
+                        labels: cargos,
+                        datasets: [{
+                            label: 'Média Salarial',
+                            data: salarios,
+                            backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'Salário (R$)'
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // Atualizar tabela
+                const tabela = document.querySelector("tbody");
+                tabela.innerHTML = "";
+                dados.forEach(item => {
+                    tabela.innerHTML += `
+                        <tr>
+                            <td>${item.cargo}</td>
+                            <td>R$ ${item.media_salarial}</td>
+                        </tr>
+                    `;
+                });
+            });
+    }
+
+    document.getElementById("filtro-cargo").addEventListener("change", e => {
+        atualizarDashboard(e.target.value);
+    });
+
+    atualizarDashboard(); // inicial
+</script>
+{% endblock %}
+

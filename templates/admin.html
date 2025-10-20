@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}Área Administrativa{% endblock %}
+{% block conteudo %}
+<h2 class="mb-4">Painel Administrativo</h2>
+<div class="row">
+  <div class="col-md-4">
+    <div class="card text-bg-success mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Cadastrar Usuário</h5>
+        <p class="card-text">Adicione novos usuários ao sistema.</p>
+        <a href="/cadastro" class="btn btn-light">Ir para cadastro</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-bg-info mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Relatórios</h5>
+        <p class="card-text">Visualize dados e estatísticas.</p>
+        <a href="/dashboard" class="btn btn-light">Ver dashboard</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

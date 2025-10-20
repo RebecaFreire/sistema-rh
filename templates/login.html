@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Login{% endblock %}
+{% block conteudo %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h2 class="mb-4">Acesso ao Sistema RH</h2>
+
+    {% if erro %}
+      <div class="alert alert-danger">{{ erro }}</div>
+    {% endif %}
+
+    <form method="POST">
+      <div class="mb-3">
+        <label for="usuario" class="form-label">E-mail</label>
+        <input type="text" class="form-control" id="usuario" name="usuario" required>
+      </div>
+      <div class="mb-3">
+        <label for="senha" class="form-label">Senha</label>
+        <input type="password" class="form-control" id="senha" name="senha" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Entrar</button>
+    </form>
+
+    <div class="mt-4 text-center">
+      <a href="/cadastro" class="d-block">Não tem conta? Cadastre-se</a>
+      <a href="/recuperar-senha" class="d-block text-muted">Esqueci minha senha</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

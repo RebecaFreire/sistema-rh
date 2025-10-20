@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Área do Funcionário{% endblock %}
+{% block conteudo %}
+<h2 class="mb-4">Olá, {{ nome }} (Funcionário)</h2>
+<p>Bem-vindo à sua área pessoal. Aqui você pode visualizar seu perfil e solicitar férias.</p>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card text-bg-info mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Ver Perfil</h5>
+        <p class="card-text">Veja suas informações de cargo, departamento e tempo de casa.</p>
+        <a href="/perfil" class="btn btn-light">Acessar perfil</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card text-bg-warning mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Solicitar Férias</h5>
+        <p class="card-text">Envie uma solicitação de férias diretamente pelo sistema.</p>
+        <a href="/solicitar-ferias" class="btn btn-light">Solicitar</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a href="/logout" class="btn btn-outline-secondary mt-3">Sair</a>
+{% endblock %}
